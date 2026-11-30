@@ -27,7 +27,7 @@ export async function sendDailyDigest() {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: 'Coderon Engine <onboarding@resend.dev>',
+      from: 'Coderon Engine <website@coderon.co.za>',
       to: process.env.DIGEST_TO || 'ronnie@coderon.co.za',
       subject: `☀️ Coderon: ${queue} leads ready to pitch today (target ${budget.target})`,
       html: `<div style="font-family:system-ui,sans-serif;padding:28px;background:#0b1020;color:#e2e8f0;max-width:560px;border-radius:12px;">
