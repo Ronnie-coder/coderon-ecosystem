@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     const who = clean.business ? `${clean.name} (${clean.business})` : clean.name;
 
     const { data, error } = await getResend().emails.send({
-      from: 'Coderon Website <onboarding@resend.dev>',
+      from: 'Coderon Website <website@coderon.co.za>',
       to: ['ronnie@coderon.co.za'],
       subject: `${flagged ? '[Possible spam] ' : ''}New quote request: ${clean.service} · ${who}`,
       replyTo: clean.email,
