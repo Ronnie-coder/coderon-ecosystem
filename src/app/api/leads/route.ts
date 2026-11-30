@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
     // Optional notification email via Resend
     if (process.env.RESEND_API_KEY && email) {
       await getResend().emails.send({
-        from: 'Coderon AI Assistant <onboarding@resend.dev>',
+        from: 'Coderon AI Assistant <website@coderon.co.za>',
         to: ['ronnie@coderon.co.za'],
         subject: `🚀 New Lead Captured via ${source}!`,
         html: `
