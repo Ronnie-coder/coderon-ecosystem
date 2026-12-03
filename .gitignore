@@ -43,3 +43,7 @@ pnpm-debug.log*
 Thumbs.db
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Cloudflare (OpenNext + Wrangler) build output
+.open-next
+.wrangler

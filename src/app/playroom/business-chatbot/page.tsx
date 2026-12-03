@@ -5,9 +5,9 @@ import { FiArrowRight } from 'react-icons/fi';
 import BackLink from '@/components/ui/BackLink';
 
 export const metadata: Metadata = {
-  title: 'Meet Kojo, our AI assistant',
+  title: 'AI Chatbot for Business Websites: Kojo Live Demo',
   description:
-    'Meet Kojo, the AI assistant Coderon built on Botpress. It captures enquiries and answers questions. We build chatbots and AI integrations for businesses.',
+    'Try Kojo, the AI chatbot Coderon built for its own website. It answers questions and turns visitors into enquiries day and night. See how one could work for your business.',
   alternates: { canonical: '/playroom/business-chatbot/' },
 };
 
@@ -65,6 +65,28 @@ export default function BusinessChatbotPage() {
           <p className="mt-3 text-sm text-ink/70">Live demo. Kojo runs on Botpress, so it loads from their servers.</p>
         </div>
       </div>
+
+      <section aria-labelledby="about-kojo" className="mt-16 max-w-3xl">
+        <h2 id="about-kojo" className="text-2xl font-semibold tracking-tight md:text-3xl">
+          What a website chatbot does for you
+        </h2>
+        <p className="mt-4 text-lg text-ink/75">
+          Kojo is a chat assistant that sits on a website and talks to visitors the moment they arrive. It answers common
+          questions in plain language, asks what they need, and takes their name, number and email so you can follow up.
+        </p>
+        <p className="mt-4 text-lg text-ink/75">
+          It&apos;s built for small businesses that get questions after hours or are too busy to answer every message:
+          tradespeople, clinics, tour operators, insurance brokers and service companies.
+        </p>
+        <p className="mt-4 text-lg text-ink/75">
+          The problem it solves is simple. Most visitors leave without filling in a form, and an enquiry that comes in at
+          9pm often goes cold by morning. A chatbot answers straight away, collects the details while the visitor is still
+          interested, and hands you a ready-made lead.
+        </p>
+        <Link href="/contact/" className="btn-primary mt-6">
+          Want one like this? <FiArrowRight aria-hidden="true" />
+        </Link>
+      </section>
     </div>
   );
 }

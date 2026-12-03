@@ -1,0 +1,54 @@
+# Builds the website and deploys it to Cloudflare Workers.
+#
+# Runs when main changes, and once a day so journal posts dated in the future appear on
+# their date (the site keeps pre-built pages, so a new post needs a fresh build).
+# The schedule lives here on GitHub, not on Cloudflare: the Worker itself has no cron.
+#
+# Needs these GitHub secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (deploy),
+# NOTION_TOKEN, NOTION_JOURNAL_DB (Notion journal posts), NEXT_PUBLIC_SUPABASE_URL.
+# Without CLOUDFLARE_API_TOKEN the deploy is skipped instead of failing.
+# Runtime secrets (Resend, Supabase key, admin password) stay on Cloudflare and are kept.
+# Run by hand: Actions → Deploy website → Run workflow.
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * *' # 05:23 SAST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_CLARITY_ID: z3tqhxalu1
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      NOTION_JOURNAL_DB: ${{ secrets.NOTION_JOURNAL_DB }}
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Skip when Cloudflare isn't set up yet
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN is not set, so nothing was deployed."
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: actions/checkout@v5
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm run cf:deploy

@@ -64,13 +64,30 @@ const nextConfig = {
   // The 5 old services were merged into 4 clearer offers; keep old links working.
   async redirects() {
     return [
+      // --- ONE DOMAIN ---
+      // Google should only see https://www.coderon.co.za. Visits to coderon.co.za (no www)
+      // move there permanently, keeping the page path. /api/ is left alone so form posts and
+      // webhooks aimed at the bare domain keep working (a redirect would drop the POST).
+      // http:// to https:// is a Cloudflare setting ("Always Use HTTPS"), not code.
+      {
+        source: '/:path((?!api/).*)',
+        has: [{ type: 'host', value: 'coderon.co.za' }],
+        destination: 'https://www.coderon.co.za/:path',
+        statusCode: 301,
+      },
       ...['ai-solutions', 'digital-transformation', 'business-automation'].map((slug) => ({
         source: `/services/${slug}`,
         destination: '/services/custom-software/',
         permanent: true,
       })),
       // /impact duplicated the Work page.
-      { source: '/impact', destination: '/playroom/', permanent: true },
+      { source: '/impact', destination: '/playroom/', statusCode: 301 },
+      // Retired Playroom demos: send old links and Google to the Work page.
+      ...['ghost-fashion', 'sales-dashboard', 'fleet-tracker', 'sentiment-analyzer'].map((slug) => ({
+        source: `/playroom/${slug}`,
+        destination: '/playroom/',
+        statusCode: 301,
+      })),
       // The instant website check was retired; send old links to the quote form.
       { source: '/website-check', destination: '/contact/', permanent: false },
     ];
